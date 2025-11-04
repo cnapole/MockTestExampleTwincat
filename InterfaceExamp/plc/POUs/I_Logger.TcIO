@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="I_Logger" Id="{11a592e1-4afe-4b81-89b5-fe4894b62bf8}">
+    <Declaration><![CDATA[INTERFACE I_Logger
+]]></Declaration>
+    <Method Name="Logger" Id="{025d518a-adfc-4fc0-bff7-947c2b4f5b8e}">
+      <Declaration><![CDATA[METHOD Logger : BOOL
+VAR_INPUT
+	sMessage : STRING;
+END_VAR
+]]></Declaration>
+    </Method>
+  </Itf>
+</TcPlcObject>

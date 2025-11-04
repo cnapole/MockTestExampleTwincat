@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_LoggerMock" Id="{a039b56d-64c3-4abd-8091-e83d2cb2a1de}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_LoggerMock IMPLEMENTS I_Logger
+VAR
+	bWasCalled: BOOL;
+	sLastMessage: STRING;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Logger" Id="{447bba0c-bb9b-46fa-9960-50e6fddb55ac}">
+      <Declaration><![CDATA[METHOD Logger : BOOL
+VAR_INPUT
+	sMessage	: STRING;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[bWasCalled:=TRUE;
+sLastMessage:= sMessage;
+Logger:=TRUE;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

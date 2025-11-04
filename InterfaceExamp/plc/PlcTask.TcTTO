@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Task Name="PlcTask" Id="{836cd6b0-be82-403c-97a3-d9d3bbf52578}">
+    <!--CycleTime in micro seconds.-->
+    <CycleTime>10000</CycleTime>
+    <Priority>20</Priority>
+    <PouCall>
+      <Name>PRG_TEST</Name>
+    </PouCall>
+    <TaskFBGuid>{44c7e023-d583-4bad-91e4-93b5263ee952}</TaskFBGuid>
+    <Fb_init>{c043cd7d-4e45-4e1f-9407-d18890a1def5}</Fb_init>
+    <Fb_exit>{6fb08ec9-1230-4c6b-8130-b9e61ffe5cc6}</Fb_exit>
+    <CycleUpdate>{161a5bdd-ae9f-4fca-b07e-26707f50e958}</CycleUpdate>
+    <PostCycleUpdate>{32a080e4-6214-4204-9d41-483a0d2b8538}</PostCycleUpdate>
+  </Task>
+</TcPlcObject>

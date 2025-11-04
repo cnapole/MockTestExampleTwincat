@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_CalculatorService" Id="{dff73f72-7f9f-422a-b00c-74894a00e4e7}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_CalculatorService
+VAR_INPUT
+	fbLogger : I_Logger;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Adding" Id="{48e235ea-cd3e-4d1e-828d-224d8c599f46}">
+      <Declaration><![CDATA[METHOD Adding : INT
+VAR_INPUT
+	a: INT;
+	b: INT;
+END_VAR
+VAR
+	result : INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[result := a+b;
+fbLogger.Logger(CONCAT('SUM',INT_TO_STRING(result)));
+Adding:=result;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

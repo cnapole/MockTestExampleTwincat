@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_TestCalculatorService" Id="{cbd2d864-95ca-4326-b849-30c49f791133}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_TestCalculatorService EXTENDS TcUnit.FB_TestSuite
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Test_Add_CallsLogger();]]></ST>
+    </Implementation>
+    <Method Name="Test_Add_CallsLogger" Id="{d56ef336-0046-49fe-ace5-7a943dc89d51}">
+      <Declaration><![CDATA[METHOD Test_Add_CallsLogger
+VAR
+	fbLoggerMock : FB_LoggerMock;
+	fbCalc: FB_CalculatorService;
+	nResult:INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[TEST('Test_Add_CallsLogger');
+fbCalc.fbLogger := fbLoggerMock;
+nResult:= fbCalc.Adding(3,4);
+
+AssertEquals_INT(7, nResult, 'Resultado incorrecto');
+AssertTrue(fbLoggerMock.bWasCalled, 'Log() no fue llamado');
+
+TEST_FINISHED();
+    ]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
